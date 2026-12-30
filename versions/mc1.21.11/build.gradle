@@ -16,4 +16,5 @@ processResources {
     inputs.properties props
     filesMatching('fabric.mod.json') { expand props }
 }
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+
