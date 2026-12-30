@@ -1,0 +1,18 @@
+plugins { id 'net.fabricmc.fabric-loom' version "${loom_version}" }
+version = '0.1.0+mc26.2'
+base { archivesName = 'texturefusion' }
+sourceSets.main {
+    java.srcDir '../../common/src/main/java'
+    resources.srcDir '../../common/src/main/resources'
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+processResources {
+    def props = [version: project.version, minecraft: '26.2', java: '25']
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }

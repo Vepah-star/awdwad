@@ -1,0 +1,19 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" }
+version = '0.1.0+mc1.21.11'
+base { archivesName = 'texturefusion' }
+sourceSets.main {
+    java.srcDir '../../common/src/main/java'
+    resources.srcDir '../../common/src/main/resources'
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+processResources {
+    def props = [version: project.version, minecraft: '1.21.11', java: '21']
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }

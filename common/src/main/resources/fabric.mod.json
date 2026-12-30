@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "texturefusion",
+  "version": "${version}",
+  "name": "TextureFusion",
+  "description": "Mix textures from several resource packs.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.texturefusion.TextureFusionClient"] },
+  "depends": { "minecraft": "${minecraft}", "java": ">=${java}", "fabricloader": "*", "fabric-api": "*" }
+}
